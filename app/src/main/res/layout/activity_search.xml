@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- activity_search.xml - מסך החיפוש: שדה טקסט וכפתור -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- textCapCharacters: המקלדת כותבת אותיות גדולות, כי סימולים הם באותיות גדולות -->
+    <EditText
+        android:id="@+id/editSymbol"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/search_hint"
+        android:inputType="textCapCharacters"
+        android:maxLines="1" />
+
+    <Button
+        android:id="@+id/buttonGo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/search_go" />
+</LinearLayout>

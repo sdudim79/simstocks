@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- כל הטקסטים שמופיעים במסכים. שומרים אותם כאן ולא בתוך הקוד, כדי שיהיה קל לשנות אותם. -->
+<resources>
+    <string name="app_name">SimStocks</string>
+
+    <!-- מסך ראשי -->
+    <string name="cash_label">מזומן פנוי: $%1$.2f</string>
+    <string name="invested_label">הושקע במניות (לפי מחיר קנייה): $%1$.2f</string>
+    <string name="my_stocks">המניות שלי</string>
+    <string name="no_stocks">עדיין אין לך מניות. לחץ על \"חיפוש מניה\" כדי לקנות.</string>
+    <string name="search_button">חיפוש מניה</string>
+    <string name="history_button">היסטוריה</string>
+    <string name="holding_row">%1$s | %2$d מניות | מחיר קנייה ממוצע $%3$.2f</string>
+
+    <!-- מסך חיפוש -->
+    <string name="search_hint">סימול מניה, למשל AAPL</string>
+    <string name="search_go">חפש</string>
+    <string name="search_empty">נא להקליד סימול מניה</string>
+
+    <!-- מסך מניה -->
+    <string name="loading">טוען מחיר…</string>
+    <string name="price_label">מחיר נוכחי: $%1$.2f</string>
+    <string name="change_label">שינוי היום: %1$.2f%%</string>
+    <string name="owned_label">יש לך: %1$d מניות</string>
+    <string name="quantity_hint">כמות</string>
+    <string name="buy">קנה</string>
+    <string name="sell">מכור</string>
+    <string name="error_price">לא הצלחנו להביא מחיר. בדוק את הסימול ואת החיבור לאינטרנט.</string>
+    <string name="error_quantity">נא להקליד כמות גדולה מ-0</string>
+    <string name="error_no_cash">אין מספיק מזומן לקנייה הזו</string>
+    <string name="error_no_shares">אין לך מספיק מניות למכירה</string>
+    <string name="bought">נקנו %1$d מניות של %2$s</string>
+    <string name="sold">נמכרו %1$d מניות של %2$s</string>
+
+    <!-- מסך היסטוריה -->
+    <string name="history_title">היסטוריית עסקאות</string>
+    <string name="no_history">עדיין לא ביצעת עסקאות</string>
+    <string name="trade_buy">קנייה</string>
+    <string name="trade_sell">מכירה</string>
+    <string name="trade_row">%1$s | %2$s %3$d × %4$s @ $%5$.2f</string>
+</resources>

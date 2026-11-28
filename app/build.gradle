@@ -1,0 +1,44 @@
+// build.gradle (ברמת האפליקציה) - כאן מגדירים את פרטי האפליקציה והספריות שהיא משתמשת בהן.
+plugins {
+    id 'com.android.application'
+}
+
+// קוראים את מפתח ה-API מהקובץ local.properties.
+// הקובץ הזה לא עולה ל-GitHub, כך שהמפתח הסודי נשאר רק אצלך במחשב.
+def localProps = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.exists()) {
+    localFile.withInputStream { localProps.load(it) }
+}
+def finnhubKey = localProps.getProperty('FINNHUB_API_KEY', '')
+
+android {
+    namespace 'com.simstocks'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.simstocks"
+        minSdk 24          // אנדרואיד 7.0 ומעלה
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+
+        // המפתח נכנס למחלקה BuildConfig, וכך אפשר להשתמש בו בקוד: BuildConfig.FINNHUB_API_KEY
+        buildConfigField "String", "FINNHUB_API_KEY", "\"${finnhubKey}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    // ספריות בסיסיות של אנדרואיד לעיצוב המסכים
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+}

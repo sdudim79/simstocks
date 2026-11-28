@@ -1,0 +1,19 @@
+// settings.gradle - קובץ הגדרות של Gradle (הכלי שבונה את האפליקציה).
+// כאן מגדירים מאיפה מורידים ספריות ואילו מודולים יש בפרויקט.
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "SimStocks"
+include ':app'   // לפרויקט שלנו יש מודול אחד בשם app

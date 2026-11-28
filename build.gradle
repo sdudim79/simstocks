@@ -1,0 +1,4 @@
+// build.gradle (ברמת הפרויקט) - מגדיר את גרסת הכלי שבונה אפליקציות אנדרואיד.
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}
