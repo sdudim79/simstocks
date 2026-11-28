@@ -4,7 +4,8 @@
     כל מה שמוגדר כאן חל על כל המסכים.
 -->
 <resources>
-    <style name="Theme.SimStocks" parent="Theme.Material3.Light.DarkActionBar">
+    <!-- Theme.Material3.Light = ערכת העיצוב המוכנה של Material 3 בצבעים בהירים, עם סרגל עליון -->
+    <style name="Theme.SimStocks" parent="Theme.Material3.Light">
         <!-- colorPrimary = הצבע הראשי: הסרגל העליון והכפתורים -->
         <item name="colorPrimary">@color/brand_purple</item>
         <!-- windowBackground = צבע הרקע של כל מסך -->
