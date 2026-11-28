@@ -8,4 +8,5 @@
     <color name="brand_purple">#4F46E5</color>  <!-- סגול-כחול: הצבע הראשי של האפליקציה -->
     <color name="white">#FFFFFF</color>          <!-- לבן: צבע הרקע -->
     <color name="text_gray">#4B5563</color>      <!-- אפור כהה: לטקסט משני -->
+    <color name="border_gray">#9CA3AF</color>    <!-- אפור: מסגרת של שדות הקלדה -->
 </resources>

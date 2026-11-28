@@ -15,6 +15,7 @@
     כדי שהקוד יוכל למצוא אותם עם findViewById.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -56,6 +57,8 @@
     <!--
         EditText = שדה שהמשתמש יכול להקליד בו.
         hint = טקסט אפור שמופיע כשהשדה ריק ונעלם כשמתחילים להקליד.
+        background = הרקע: מלבן עם מסגרת מהקובץ drawable/bg_input.xml
+        paddingStart / paddingEnd = רווח בין המסגרת לטקסט, מימין ומשמאל
         inputType="text" = מקלדת רגילה.
     -->
     <EditText
@@ -64,8 +67,11 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="48dp"
         android:hint="@string/hint_username"
+        android:background="@drawable/bg_input"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
         android:inputType="text"
-        android:minHeight="48dp" />
+        android:minHeight="52dp" />
 
     <!-- inputType="textPassword" = הסיסמה מוצגת כנקודות ולא כאותיות -->
     <EditText
@@ -74,22 +80,32 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:hint="@string/hint_password"
+        android:background="@drawable/bg_input"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
         android:inputType="textPassword"
-        android:minHeight="48dp" />
+        android:minHeight="52dp" />
 
-    <!-- כפתור כניסה. מה קורה בלחיצה מוגדר ב-LoginActivity.java -->
+    <!--
+        כפתור כניסה. מה קורה בלחיצה מוגדר ב-LoginActivity.java
+        app:cornerRadius = עיגול הפינות של הכפתור (app: = הגדרות של ספריית העיצוב Material)
+    -->
     <Button
         android:id="@+id/buttonLogin"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
+        android:minHeight="56dp"
         android:backgroundTint="@color/brand_purple"
         android:textColor="@color/white"
+        android:textSize="18sp"
+        app:cornerRadius="12dp"
         android:text="@string/button_login" />
 
     <!--
         כפתור הרשמה למשתמש חדש.
         style = סגנון מוכן של "כפתור עם מסגרת" (בלי מילוי), כדי שכפתור הכניסה יבלוט יותר
+        app:strokeColor / app:strokeWidth = הצבע והעובי של המסגרת
     -->
     <Button
         style="@style/Widget.Material3.Button.OutlinedButton"
@@ -97,7 +113,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
+        android:minHeight="56dp"
         android:textColor="@color/brand_purple"
+        android:textSize="18sp"
+        app:cornerRadius="12dp"
+        app:strokeColor="@color/brand_purple"
+        app:strokeWidth="2dp"
         android:text="@string/button_register" />
 
 </LinearLayout>
