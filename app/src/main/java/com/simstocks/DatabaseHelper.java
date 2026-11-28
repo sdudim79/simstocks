@@ -6,16 +6,22 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * DatabaseHelper - ה"backend" של האפליקציה.
  * המחלקה הזו אחראית על מסד הנתונים (SQLite) שנשמר בתוך הטלפון.
- * כרגע יש בה טבלה אחת: users (משתמשים).
+ * יש בה שתי טבלאות:
+ *   users    - המשתמשים (שם, סיסמה, כמה מזומן יש לכל אחד)
+ *   holdings - המניות שכל משתמש מחזיק (איזו מניה, כמה, ובאיזה מחיר ממוצע קנה)
  */
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     // שם הקובץ של מסד הנתונים בטלפון, ומספר הגרסה שלו
     private static final String DB_NAME = "simstocks.db";
-    private static final int DB_VERSION = 1;
+    // גרסה 2: הוספנו את הטבלה holdings. כשמעלים את המספר, אנדרואיד מריץ את onUpgrade
+    private static final int DB_VERSION = 2;
 
     // שמות הטבלה והעמודות. שומרים אותם בקבועים כדי לא לטעות בכתיב
     public static final String TABLE_USERS = "users";
@@ -23,6 +29,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_USERNAME = "username";
     public static final String COL_PASSWORD = "password";
     public static final String COL_CASH = "cash";
+
+    // הטבלה holdings: כל שורה = מניה אחת שמשתמש אחד מחזיק
+    public static final String TABLE_HOLDINGS = "holdings";
+    public static final String COL_USER_ID = "user_id";     // של מי המניה (ה-id מטבלת users)
+    public static final String COL_SYMBOL = "symbol";       // סימול המניה, למשל AAPL
+    public static final String COL_QUANTITY = "quantity";   // כמה מניות יש לו
+    public static final String COL_AVG_PRICE = "avg_price"; // המחיר הממוצע ששילם על כל מניה
 
     // כמה כסף וירטואלי מקבל משתמש חדש
     public static final double START_CASH = 10000.0;
@@ -48,6 +61,21 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + COL_PASSWORD + " TEXT NOT NULL, "
                 + COL_CASH + " REAL NOT NULL)";
         db.execSQL(sql);
+
+        // פקודת SQL שאומרת: "צור טבלה בשם holdings":
+        // user_id   - מספר שלם: לאיזה משתמש שייכת השורה. כך מחברים בין שתי הטבלאות
+        // symbol    - טקסט: סימול המניה
+        // quantity  - מספר שלם: כמה מניות
+        // avg_price - מספר עשרוני: המחיר הממוצע לקנייה
+        // UNIQUE(user_id, symbol) - לכל משתמש יש לכל היותר שורה אחת לכל מניה
+        String sqlHoldings = "CREATE TABLE " + TABLE_HOLDINGS + " ("
+                + COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + COL_USER_ID + " INTEGER NOT NULL, "
+                + COL_SYMBOL + " TEXT NOT NULL, "
+                + COL_QUANTITY + " INTEGER NOT NULL, "
+                + COL_AVG_PRICE + " REAL NOT NULL, "
+                + "UNIQUE(" + COL_USER_ID + ", " + COL_SYMBOL + "))";
+        db.execSQL(sqlHoldings);
     }
 
     /**
@@ -56,6 +84,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
      */
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        // שימו לב: זה מוחק את כל המשתמשים שנרשמו בבדיקות. זה בסדר בזמן פיתוח
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_HOLDINGS);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
         onCreate(db);
     }
@@ -113,5 +143,65 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
         cursor.close();
         return userId;
+    }
+
+    /**
+     * מחזירה את שם המשתמש לפי ה-id שלו (בשביל "שלום, עומר").
+     */
+    public String getUsername(long userId) {
+        SQLiteDatabase db = getReadableDatabase();
+        // SQL: "תביא את ה-username של המשתמש שה-id שלו הוא..."
+        Cursor cursor = db.rawQuery(
+                "SELECT " + COL_USERNAME + " FROM " + TABLE_USERS + " WHERE " + COL_ID + " = ?",
+                new String[]{String.valueOf(userId)});
+        String name = "";
+        if (cursor.moveToFirst()) {
+            name = cursor.getString(0);
+        }
+        cursor.close();
+        return name;
+    }
+
+    /**
+     * מחזירה כמה מזומן יש למשתמש.
+     */
+    public double getCash(long userId) {
+        SQLiteDatabase db = getReadableDatabase();
+        // SQL: "תביא את ה-cash של המשתמש שה-id שלו הוא..."
+        Cursor cursor = db.rawQuery(
+                "SELECT " + COL_CASH + " FROM " + TABLE_USERS + " WHERE " + COL_ID + " = ?",
+                new String[]{String.valueOf(userId)});
+        double cash = 0;
+        if (cursor.moveToFirst()) {
+            cash = cursor.getDouble(0);
+        }
+        cursor.close();
+        return cash;
+    }
+
+    /**
+     * מחזירה רשימה של כל המניות שהמשתמש מחזיק.
+     * כל פריט ברשימה הוא אובייקט Holding (מניה + כמות + מחיר ממוצע).
+     */
+    public List<Holding> getHoldings(long userId) {
+        List<Holding> list = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        // SQL: "תביא את הסימול, הכמות והמחיר הממוצע של כל המניות של המשתמש הזה,
+        //       מסודרות לפי הסימול (ORDER BY) בסדר אלפביתי"
+        Cursor cursor = db.rawQuery(
+                "SELECT " + COL_SYMBOL + ", " + COL_QUANTITY + ", " + COL_AVG_PRICE
+                        + " FROM " + TABLE_HOLDINGS
+                        + " WHERE " + COL_USER_ID + " = ?"
+                        + " ORDER BY " + COL_SYMBOL,
+                new String[]{String.valueOf(userId)});
+        // moveToNext מזיז את הסמן לשורה הבאה, ומחזיר false כשנגמרו השורות
+        while (cursor.moveToNext()) {
+            String symbol = cursor.getString(0);
+            int quantity = cursor.getInt(1);
+            double avgPrice = cursor.getDouble(2);
+            list.add(new Holding(symbol, quantity, avgPrice));
+        }
+        cursor.close();
+        return list;
     }
 }
