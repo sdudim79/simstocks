@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_login.xml - העיצוב של מסך הכניסה וההרשמה (מסך 1).
+
+    כל הרכיבים יושבים בתוך LinearLayout אנכי, כלומר אחד מתחת לשני:
+      1. כותרת (שם האפליקציה)
+      2. משפט הסבר
+      3. שדה שם משתמש
+      4. שדה סיסמה
+      5. כפתור "כניסה"
+      6. כפתור "הרשמה"
+
+    לרכיבים שהקוד ב-Java צריך לקרוא או ללחוץ עליהם נתנו id,
+    כדי שהקוד יוכל למצוא אותם עם findViewById.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="24dp">
+
+    <!-- כותרת: שם האפליקציה. sp = יחידת גודל לטקסט -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:text="@string/app_name"
+        android:textSize="32sp"
+        android:textStyle="bold" />
+
+    <!-- משפט הסבר קטן מתחת לכותרת -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/login_subtitle"
+        android:textSize="16sp" />
+
+    <!--
+        EditText = שדה שהמשתמש יכול להקליד בו.
+        hint = טקסט אפור שמופיע כשהשדה ריק ונעלם כשמתחילים להקליד.
+        inputType="text" = מקלדת רגילה.
+    -->
+    <EditText
+        android:id="@+id/editUsername"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:hint="@string/hint_username"
+        android:inputType="text"
+        android:minHeight="48dp" />
+
+    <!-- inputType="textPassword" = הסיסמה מוצגת כנקודות ולא כאותיות -->
+    <EditText
+        android:id="@+id/editPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="@string/hint_password"
+        android:inputType="textPassword"
+        android:minHeight="48dp" />
+
+    <!-- כפתור כניסה. מה קורה בלחיצה מוגדר ב-LoginActivity.java -->
+    <Button
+        android:id="@+id/buttonLogin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text="@string/button_login" />
+
+    <!-- כפתור הרשמה למשתמש חדש -->
+    <Button
+        android:id="@+id/buttonRegister"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/button_register" />
+
+</LinearLayout>

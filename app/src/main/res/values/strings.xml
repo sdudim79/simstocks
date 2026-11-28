@@ -10,4 +10,15 @@
     <string name="cash_label">מזומן פנוי: $%1$.2f</string>
     <string name="my_stocks">המניות שלי</string>
     <string name="no_stocks">עדיין אין לך מניות</string>
+    <!-- מסך הכניסה וההרשמה -->
+    <string name="login_subtitle">מסחר במניות אמריקאיות בכסף וירטואלי</string>
+    <string name="hint_username">שם משתמש</string>
+    <string name="hint_password">סיסמה</string>
+    <string name="button_login">כניסה</string>
+    <string name="button_register">הרשמה (משתמש חדש)</string>
+    <string name="error_username_short">שם המשתמש צריך להיות לפחות 3 תווים</string>
+    <string name="error_password_short">הסיסמה צריכה להיות לפחות 4 תווים</string>
+    <string name="error_login_failed">שם משתמש או סיסמה לא נכונים</string>
+    <string name="error_username_taken">שם המשתמש הזה כבר תפוס</string>
+    <string name="register_success">נרשמת בהצלחה! קיבלת 10,000$ להתחלה</string>
 </resources>
