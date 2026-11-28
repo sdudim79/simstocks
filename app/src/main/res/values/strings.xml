@@ -17,6 +17,7 @@
     <string name="holding_row">%1$s · %2$d מניות · עלות $%3$.2f</string>
     <string name="logout">יציאה</string>
     <!-- מסך הכניסה וההרשמה -->
+    <string name="logo_description">הלוגו של SimStocks</string>
     <string name="login_subtitle">מסחר במניות אמריקאיות בכסף וירטואלי</string>
     <string name="hint_username">שם משתמש</string>
     <string name="hint_password">סיסמה</string>
