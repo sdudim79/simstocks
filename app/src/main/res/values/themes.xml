@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- העיצוב הכללי של האפליקציה (צבעים, סרגל עליון) -->
+<!--
+    themes.xml - העיצוב הכללי של כל האפליקציה.
+    כל מה שמוגדר כאן חל על כל המסכים.
+-->
 <resources>
-    <style name="Theme.SimStocks" parent="Theme.Material3.Light.DarkActionBar" />
+    <style name="Theme.SimStocks" parent="Theme.Material3.Light.DarkActionBar">
+        <!-- colorPrimary = הצבע הראשי: הסרגל העליון והכפתורים -->
+        <item name="colorPrimary">@color/brand_purple</item>
+        <!-- windowBackground = צבע הרקע של כל מסך -->
+        <item name="android:windowBackground">@color/white</item>
+    </style>
 </resources>
