@@ -3,32 +3,16 @@ plugins {
     id 'com.android.application'
 }
 
-// קוראים את מפתח ה-API מהקובץ local.properties.
-// הקובץ הזה לא עולה ל-GitHub, כך שהמפתח הסודי נשאר רק אצלך במחשב.
-def localProps = new Properties()
-def localFile = rootProject.file('local.properties')
-if (localFile.exists()) {
-    localFile.withInputStream { localProps.load(it) }
-}
-def finnhubKey = localProps.getProperty('FINNHUB_API_KEY', '')
-
 android {
-    namespace 'com.simstocks'
+    namespace 'com.simstocks'   // שם החבילה של הקוד שלנו
     compileSdk 35
 
     defaultConfig {
-        applicationId "com.simstocks"
-        minSdk 24          // אנדרואיד 7.0 ומעלה
+        applicationId "com.simstocks"   // השם הייחודי של האפליקציה בטלפון
+        minSdk 24          // האפליקציה תעבוד באנדרואיד 7.0 ומעלה
         targetSdk 35
         versionCode 1
         versionName "1.0"
-
-        // המפתח נכנס למחלקה BuildConfig, וכך אפשר להשתמש בו בקוד: BuildConfig.FINNHUB_API_KEY
-        buildConfigField "String", "FINNHUB_API_KEY", "\"${finnhubKey}\""
-    }
-
-    buildFeatures {
-        buildConfig true
     }
 
     compileOptions {

@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     AndroidManifest.xml - "תעודת הזהות" של האפליקציה.
-    כאן מצהירים על ההרשאות שהאפליקציה צריכה ועל כל המסכים (Activities) שלה.
+    כאן מצהירים על כל המסכים (Activities) של האפליקציה.
+    בשלב 1 יש רק מסך אחד: MainActivity.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-
-    <!-- הרשאה לגשת לאינטרנט, כדי להביא מחירי מניות -->
-    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
@@ -14,7 +12,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SimStocks">
 
-        <!-- המסך הראשי: נפתח כשלוחצים על האייקון של האפליקציה -->
+        <!--
+            intent-filter עם MAIN ו-LAUNCHER אומר לאנדרואיד:
+            "זה המסך שנפתח כשלוחצים על האייקון של האפליקציה".
+        -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -23,9 +24,5 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <activity android:name=".SearchActivity" />
-        <activity android:name=".StockActivity" />
-        <activity android:name=".HistoryActivity" />
     </application>
 </manifest>
