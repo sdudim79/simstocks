@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    activity_main.xml - העיצוב של המסך הראשי.
+    activity_main.xml - העיצוב של מסך 2: "התיק שלי" (המסך הראשי).
 
-    LinearLayout הוא "מיכל" שמסדר את הרכיבים שבתוכו בשורה.
-    orientation="vertical" פירושו: אחד מתחת לשני.
+    מלמעלה למטה:
+      1. ברכה ("שלום, עומר") וכפתור יציאה
+      2. שווי כולל של התיק
+      3. מזומן פנוי, ושווי המניות
+      4. הכותרת "המניות שלי" ורשימת המניות (ListView)
+      5. הודעה "עדיין אין לך מניות" כשהרשימה ריקה
 
-    לכל רכיב יש רוחב (layout_width) וגובה (layout_height):
-      match_parent  = כמו ההורה, כלומר כל הרוחב
-      wrap_content  = רק כמה שהתוכן צריך
+    LinearLayout מסדר את הרכיבים אחד מתחת לשני.
+    match_parent = כל הרוחב/הגובה של ההורה. wrap_content = רק כמה שהתוכן צריך.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -15,36 +18,83 @@
     android:orientation="vertical"
     android:padding="16dp">
 
-    <!-- כותרת. הטקסט מגיע מ-strings.xml דרך @string/welcome -->
-    <TextView
+    <!--
+        שורה עליונה: ברכה מצד אחד וכפתור יציאה מהצד השני.
+        orientation="horizontal" = הרכיבים זה לצד זה.
+    -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/welcome"
-        android:textSize="20sp" />
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
 
-    <!--
-        כאן תוצג היתרה. אין לו טקסט קבוע, כי הקוד ב-Java ימלא אותו.
-        בשביל זה נתנו לו id: כך הקוד יכול למצוא אותו.
-    -->
+        <!-- layout_weight="1" = הברכה תופסת את כל המקום שנשאר בשורה -->
+        <TextView
+            android:id="@+id/textGreeting"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonLogout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/logout" />
+    </LinearLayout>
+
+    <!-- שווי כולל: מזומן + מניות. הקוד ב-Java ימלא את הטקסט -->
+    <TextView
+        android:id="@+id/textTotal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+    <!-- מזומן פנוי -->
     <TextView
         android:id="@+id/textCash"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:layout_marginTop="8dp"
+        android:textSize="18sp" />
+
+    <!-- כמה שווים כל המניות (בינתיים לפי מחיר הקנייה) -->
+    <TextView
+        android:id="@+id/textInvested"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="18sp" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:text="@string/my_stocks"
-        android:textSize="18sp"
+        android:textSize="20sp"
         android:textStyle="bold" />
 
+    <!-- הודעה שמופיעה רק כשאין מניות. visibility="gone" = מוסתר בהתחלה -->
     <TextView
+        android:id="@+id/textNoStocks"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="@string/no_stocks" />
+        android:text="@string/no_stocks"
+        android:visibility="gone" />
+
+    <!--
+        ListView = רשימה שאפשר לגלול בה. כל שורה בה היא מניה אחת.
+        layout_height="0dp" + layout_weight="1" = הרשימה תופסת את כל המקום שנשאר במסך.
+    -->
+    <ListView
+        android:id="@+id/listHoldings"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp" />
+
 </LinearLayout>

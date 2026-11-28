@@ -10,6 +10,12 @@
     <string name="cash_label">מזומן פנוי: $%1$.2f</string>
     <string name="my_stocks">המניות שלי</string>
     <string name="no_stocks">עדיין אין לך מניות</string>
+    <!-- מסך 2: התיק שלי. %1$s = מקום שמור לטקסט, %1$d = מספר שלם, %1$.2f = מספר עם 2 ספרות אחרי הנקודה -->
+    <string name="greeting">שלום, %1$s</string>
+    <string name="total_label">שווי כולל: $%1$.2f</string>
+    <string name="invested_label">שווי המניות (לפי מחיר קנייה): $%1$.2f</string>
+    <string name="holding_row">%1$s · %2$d מניות · עלות $%3$.2f</string>
+    <string name="logout">יציאה</string>
     <!-- מסך הכניסה וההרשמה -->
     <string name="login_subtitle">מסחר במניות אמריקאיות בכסף וירטואלי</string>
     <string name="hint_username">שם משתמש</string>
